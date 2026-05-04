@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>TEN — Andik Imran</title>
+<meta name="description" content="10 minutes. 5 exercises. 3 days a week. Stop sitting. Start moving.">
+<meta name="theme-color" content="#060a0d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TEN">
+<meta name="mobile-web-app-capable" content="yes">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tenby.andikimran.com">
+<meta property="og:title" content="TEN by Andik Imran">
+<meta property="og:description" content="10 minutes. 5 exercises. 3 days a week. Stop sitting. Start moving.">
+
+<link rel="apple-touch-icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><rect width='180' height='180' fill='%23060a0d'/><text x='90' y='118' font-family='Arial Black,sans-serif' font-size='80' font-weight='900' text-anchor='middle' fill='%2300d4ff'>10</text></svg>">
+
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #060a0d;
+  --surface: #0c1318;
+  --card: #101820;
+  --border: #192330;
+  --border2: #1e2d3d;
+  --accent: #00d4ff;
+  --accent2: #0099cc;
+  --gold: #ffd166;
+  --gold2: #ffb700;
+  --green: #06d6a0;
+  --green2: #04a87d;
+  --red: #ef476f;
+  --white: #e8f4f8;
+  --muted: #3d5566;
+  --muted2: #5a7a8a;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+
+html,body{
+  background:var(--bg);
+  color:var(--white);
+  font-family:'Inter',sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background-image:
+    linear-gradient(rgba(0,212,255,0.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,212,255,0.025) 1px,transparent 1px);
+  background-size:48px 48px;
+  pointer-events:none;z-index:0;
+}
+
+.hdr{
+  position:sticky;top:0;z-index:100;
+  background:rgba(6,10,13,0.94);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  padding:14px 20px;
+  padding-top:max(14px,env(safe-area-inset-top));
+}
+.hdr-inner{max-width:480px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;}
+.hdr-logo{font-family:'Oswald',sans-serif;font-weight:700;font-size:20px;letter-spacing:6px;color:var(--accent);}
+.pill{
+  display:flex;align-items:center;gap:5px;
+  border-radius:20px;padding:5px 12px;
+  font-size:13px;font-weight:600;
+}
+.pill-streak{background:rgba(255,209,102,0.1);border:1px solid rgba(255,209,102,0.3);color:var(--gold);}
+
+.main{max-width:480px;margin:0 auto;padding:20px 16px 96px;position:relative;z-index:1;}
+
+.view{display:none;}
+.view.active{display:block;}
+
+.cta{
+  width:100%;padding:18px;
+  border-radius:14px;border:none;
+  font-family:'Oswald',sans-serif;font-size:20px;letter-spacing:4px;font-weight:600;
+  cursor:pointer;
+  background:linear-gradient(135deg,var(--green),var(--green2));
+  color:var(--bg);
+  box-shadow:0 6px 30px rgba(6,214,160,0.35);
+  text-transform:uppercase;
+  transition:transform 0.1s;
+}
+.cta:active{transform:scale(0.98);}
+.cta:disabled{
+  background:var(--border);color:var(--muted2);
+  box-shadow:none;cursor:not-allowed;
+  letter-spacing:2px;
+}
+
+.onb-btn{
+  background:rgba(255,255,255,0.04);
+  border:1px solid var(--border2);
+  padding:14px 12px;
+  border-radius:10px;
+  font-size:14px;
+  cursor:pointer;
+  color:var(--white);
+  font-family:'Inter',sans-serif;
+  font-weight:500;
+  transition:all 0.15s;
+}
+.onb-btn:hover{border-color:var(--accent);background:rgba(0,212,255,0.06);}
+.onb-btn.selected{
+  border-color:var(--accent);
+  background:rgba(0,212,255,0.12);
+  color:var(--accent);
+  font-weight:600;
+}
+
+.section-label{
+  font-size:11px;letter-spacing:3px;color:var(--muted2);
+  text-transform:uppercase;font-weight:600;
+}
+
+.welcome{text-align:center;padding:40px 0 0;}
+.w-icon{font-size:48px;margin-bottom:16px;}
+.w-logo{
+  font-family:'Oswald',sans-serif;font-weight:700;font-size:96px;letter-spacing:10px;
+  color:var(--accent);
+  text-shadow:0 0 40px rgba(0,212,255,0.7),0 0 80px rgba(0,212,255,0.3);
+  line-height:1;
+}
+.w-tag{font-size:11px;letter-spacing:5px;color:var(--muted2);text-transform:uppercase;margin-top:12px;}
+.w-headline{
+  font-family:'Oswald',sans-serif;font-size:32px;font-weight:600;letter-spacing:1px;
+  line-height:1.15;margin:48px auto 16px;max-width:340px;
+}
+.w-sub{
+  color:var(--muted2);font-size:14px;line-height:1.6;
+  max-width:340px;margin:0 auto 36px;
+}
+.w-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  margin-top:40px;padding:20px 0;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+.w-stat{text-align:center;}
+.w-stat:not(:last-child){border-right:1px solid var(--border);}
+.w-stat-num{font-family:'Oswald',sans-serif;font-size:36px;font-weight:600;color:var(--accent);line-height:1;}
+.w-stat-lbl{font-size:10px;letter-spacing:2px;color:var(--muted2);margin-top:4px;}
+
+.onb-headline{
+  font-family:'Oswald',sans-serif;font-size:34px;font-weight:600;
+  letter-spacing:2px;line-height:1.1;margin:8px 0 36px;
+  text-transform:uppercase;
+}
+.onb-q{margin-bottom:28px;}
+.onb-q-label{font-size:14px;color:var(--white);margin-bottom:12px;font-weight:500;}
+
+.today-hero{
+  background:linear-gradient(135deg,#0a1f2e 0%,#091828 60%,#0c1f2a 100%);
+  border:1px solid rgba(0,212,255,0.2);
+  border-radius:20px;
+  padding:24px 22px;
+  margin-bottom:16px;
+  position:relative;
+  overflow:hidden;
+}
+.today-hero::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--accent),transparent);
+}
+.today-hero::after{
+  content:'';position:absolute;bottom:-40px;right:-40px;
+  width:160px;height:160px;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,212,255,0.12),transparent 70%);
+}
+.hero-label{font-size:11px;letter-spacing:3px;color:var(--muted2);text-transform:uppercase;}
+.hero-time{
+  font-family:'Oswald',sans-serif;font-size:42px;font-weight:700;
+  letter-spacing:2px;color:var(--white);line-height:1;
+  margin:8px 0 4px;
+}
+.hero-sub{font-size:14px;color:var(--muted2);margin-bottom:22px;}
+.hero-stats-row{
+  display:flex;align-items:center;gap:12px;margin-bottom:22px;
+  position:relative;z-index:1;
+}
+.streak-block{display:flex;align-items:baseline;gap:6px;}
+.streak-num{
+  font-family:'Oswald',sans-serif;font-size:54px;font-weight:700;
+  color:var(--gold);line-height:1;
+  text-shadow:0 0 20px rgba(255,209,102,0.4);
+}
+.streak-meta{display:flex;flex-direction:column;}
+.streak-label{font-size:11px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;font-weight:600;}
+.streak-sub{font-size:11px;color:var(--muted2);margin-top:2px;}
+.divider-v{width:1px;height:48px;background:var(--border2);}
+.week-block{flex:1;}
+.week-label{font-size:10px;letter-spacing:1.5px;color:var(--muted2);text-transform:uppercase;margin-bottom:4px;}
+.week-text{font-size:14px;font-weight:600;color:var(--white);}
+.week-bar-wrap{height:5px;background:var(--border2);border-radius:3px;margin-top:8px;overflow:hidden;}
+.week-bar-fill{height:100%;background:var(--gold);border-radius:3px;width:0;transition:width 0.6s ease;}
+
+.ex-list-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:14px;padding:16px;
+}
+.ex-list-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:14px 0;border-bottom:1px solid var(--border);
+}
+.ex-list-row:last-child{border-bottom:none;}
+.ex-list-left{display:flex;align-items:center;gap:14px;}
+.ex-num-circle{
+  width:30px;height:30px;border-radius:50%;
+  background:rgba(0,212,255,0.1);border:1px solid rgba(0,212,255,0.25);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Oswald',sans-serif;font-size:14px;color:var(--accent);font-weight:600;
+}
+.ex-list-name{font-size:15px;font-weight:500;color:var(--white);}
+.ex-list-reps{font-size:13px;color:var(--gold);font-family:'Oswald',sans-serif;letter-spacing:1px;}
+
+.coach-card{
+  background:linear-gradient(135deg,#091828,#0b1f2e);
+  border:1px solid rgba(0,212,255,0.15);
+  border-radius:16px;padding:20px;margin-top:16px;
+  position:relative;overflow:hidden;
+}
+.coach-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--accent),transparent);
+}
+.coach-head{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.coach-av{
+  width:34px;height:34px;border-radius:50%;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  display:flex;align-items:center;justify-content:center;font-size:16px;
+}
+.coach-name{font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:2px;color:var(--accent);}
+.coach-msg{font-size:14px;line-height:1.65;color:var(--white);}
+.coach-msg strong{color:var(--accent);}
+
+.session-top{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:16px;padding-bottom:18px;border-bottom:1px solid var(--border);
+}
+.timer-display{
+  font-family:'Oswald',sans-serif;font-size:50px;font-weight:700;
+  color:var(--accent);font-variant-numeric:tabular-nums;
+  letter-spacing:-1px;line-height:1;margin-top:4px;
+  text-shadow:0 0 24px rgba(0,212,255,0.5);
+}
+.end-btn{
+  background:transparent;border:1px solid var(--border2);
+  color:var(--muted2);padding:9px 18px;border-radius:20px;
+  font-size:12px;cursor:pointer;font-weight:600;letter-spacing:1px;
+}
+.session-body{text-align:center;padding:32px 0 16px;}
+.ex-num{margin-bottom:14px;}
+.ex-name-big{
+  font-family:'Oswald',sans-serif;font-size:46px;font-weight:700;
+  letter-spacing:2px;line-height:1;margin-bottom:14px;
+  text-transform:uppercase;
+}
+.ex-reps-big{
+  font-family:'Oswald',sans-serif;font-size:26px;color:var(--gold);
+  margin-bottom:24px;letter-spacing:2px;
+  text-shadow:0 0 12px rgba(255,209,102,0.3);
+}
+.ex-cue{
+  font-size:15px;color:var(--muted2);max-width:340px;
+  margin:0 auto 32px;line-height:1.7;
+}
+.ex-progress{display:flex;gap:6px;justify-content:center;margin-bottom:36px;}
+.ex-dot{
+  width:42px;height:5px;background:var(--border2);
+  border-radius:3px;transition:all 0.2s;
+}
+.ex-dot.active{background:var(--accent);box-shadow:0 0 8px var(--accent);}
+.ex-dot.done{background:rgba(0,212,255,0.4);}
+
+.done-view{text-align:center;padding:50px 0 0;}
+.done-icon{font-size:72px;margin-bottom:14px;}
+.done-headline{
+  font-family:'Oswald',sans-serif;font-size:64px;font-weight:700;
+  letter-spacing:4px;line-height:1;
+  color:var(--green);
+  text-shadow:0 0 30px rgba(6,214,160,0.5);
+  margin-bottom:8px;
+}
+.done-sub{font-size:14px;color:var(--muted2);margin-bottom:32px;letter-spacing:1px;}
+.neuro-card{
+  background:linear-gradient(135deg,#091828,#0b1f2e);
+  border:1px solid rgba(0,212,255,0.15);
+  border-radius:16px;padding:22px;margin-bottom:18px;
+  position:relative;overflow:hidden;text-align:left;
+}
+.neuro-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--accent),transparent);
+}
+.badge-unlock{
+  background:linear-gradient(135deg,rgba(255,209,102,0.12),rgba(255,183,0,0.06));
+  border:1px solid rgba(255,209,102,0.4);
+  border-radius:16px;padding:18px 20px;margin-bottom:20px;
+  display:flex;align-items:center;gap:14px;
+  box-shadow:0 0 30px rgba(255,209,102,0.15);
+}
+.badge-unlock-emoji{font-size:40px;}
+.badge-unlock-text{flex:1;text-align:left;}
+.badge-unlock-label{font-size:10px;letter-spacing:2.5px;color:var(--gold);font-weight:700;text-transform:uppercase;}
+.badge-unlock-name{font-family:'Oswald',sans-serif;font-size:18px;font-weight:600;color:var(--white);letter-spacing:1px;margin-top:3px;}
+
+.badges-hero{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:16px;padding:20px;margin-bottom:16px;
+  display:flex;align-items:center;gap:16px;
+}
+.badges-hero-icon{font-size:44px;}
+.badges-hero-count{font-family:'Oswald',sans-serif;font-size:34px;font-weight:700;color:var(--gold);line-height:1;}
+.badges-hero-sub{font-size:12px;color:var(--muted2);margin-top:4px;}
+
+.badges-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
+.badge-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:14px;padding:18px 14px;text-align:center;
+  transition:all 0.3s;
+}
+.badge-card.earned{
+  border-color:rgba(255,209,102,0.4);
+  background:rgba(255,209,102,0.04);
+  box-shadow:0 0 16px rgba(255,209,102,0.08);
+}
+.badge-card.locked{opacity:0.5;}
+.badge-emoji-big{font-size:36px;display:block;margin-bottom:10px;filter:grayscale(1);opacity:0.3;}
+.badge-card.earned .badge-emoji-big{filter:grayscale(0);opacity:1;}
+.badge-name{font-family:'Oswald',sans-serif;font-size:13px;font-weight:600;color:var(--muted2);letter-spacing:1px;text-transform:uppercase;line-height:1.3;}
+.badge-card.earned .badge-name{color:var(--gold);}
+.badge-desc{font-size:11px;color:var(--muted);margin-top:5px;line-height:1.4;}
+.badge-card.earned .badge-desc{color:var(--muted2);}
+
+.stats-ring-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:16px;padding:24px;margin-bottom:16px;text-align:center;
+}
+.ring-wrap{position:relative;width:160px;height:160px;margin:0 auto 16px;}
+.ring-svg{transform:rotate(-90deg);width:160px;height:160px;}
+.ring-track{fill:none;stroke:var(--border2);stroke-width:10;}
+.ring-progress{
+  fill:none;stroke:var(--accent);stroke-width:10;stroke-linecap:round;
+  stroke-dasharray:408;stroke-dashoffset:408;
+  transition:stroke-dashoffset 1.2s ease;
+  filter:drop-shadow(0 0 6px rgba(0,212,255,0.5));
+}
+.ring-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;}
+.ring-pct{font-family:'Oswald',sans-serif;font-size:38px;font-weight:700;color:var(--accent);line-height:1;}
+.ring-lbl{font-size:10px;letter-spacing:2px;color:var(--muted2);text-transform:uppercase;margin-top:2px;}
+.stats-ring-title{font-family:'Oswald',sans-serif;font-size:14px;letter-spacing:2px;color:var(--muted2);margin-bottom:14px;text-transform:uppercase;}
+
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px;}
+.stat-val{font-family:'Oswald',sans-serif;font-size:32px;font-weight:700;line-height:1;}
+.stat-key{font-size:10px;letter-spacing:1.5px;color:var(--muted2);text-transform:uppercase;margin-top:5px;}
+.c-accent{color:var(--accent);}
+.c-gold{color:var(--gold);}
+.c-green{color:var(--green);}
+.c-white{color:var(--white);}
+
+.reset-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:14px;padding:16px;margin-top:8px;
+}
+.reset-btn{
+  background:transparent;border:1px solid rgba(239,71,111,0.3);
+  color:var(--red);padding:11px 16px;border-radius:10px;
+  font-size:13px;cursor:pointer;font-weight:500;width:100%;
+  transition:all 0.2s;
+}
+.reset-btn:hover{background:rgba(239,71,111,0.06);border-color:var(--red);}
+
+.bnav{
+  position:fixed;bottom:0;left:0;right:0;
+  background:rgba(10,16,20,0.96);
+  backdrop-filter:blur(20px);
+  border-top:1px solid var(--border);
+  display:flex;
+  padding-bottom:env(safe-area-inset-bottom);
+  z-index:200;
+}
+.bnav-inner{
+  max-width:480px;margin:0 auto;
+  display:flex;width:100%;
+}
+.ni{
+  flex:1;padding:12px 4px;
+  background:transparent;border:none;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  color:var(--muted);
+  font-size:10px;font-family:'Inter',sans-serif;font-weight:600;
+  letter-spacing:0.8px;text-transform:uppercase;
+  transition:color 0.2s;
+}
+.ni.active{color:var(--accent);}
+.ni svg{width:22px;height:22px;}
+
+.toast{
+  position:fixed;bottom:90px;left:50%;
+  transform:translateX(-50%) translateY(8px);
+  background:var(--surface);border:1px solid var(--border2);
+  color:var(--white);padding:12px 22px;border-radius:30px;
+  font-size:13px;font-weight:500;
+  opacity:0;transition:all 0.3s;z-index:300;
+  white-space:nowrap;backdrop-filter:blur(10px);
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+@keyframes badgePop{0%{transform:scale(1);}40%{transform:scale(1.3);}70%{transform:scale(0.92);}100%{transform:scale(1);}}
+.fade-up{animation:fadeUp 0.4s ease both;}
+.badge-pop{animation:badgePop 0.6s ease;}
+</style>
+</head>
+<body>
+
+<div class="hdr" id="hdr" style="display:none;">
+  <div class="hdr-inner">
+    <div class="hdr-logo">TEN</div>
+    <div class="pill pill-streak">🔥 <span id="hdr-streak">0</span></div>
+  </div>
+</div>
+
+<div class="main">
+
+<div class="view active" id="view-welcome">
+  <div class="welcome fade-up">
+    <div class="w-icon">⚡</div>
+    <div class="w-logo">TEN</div>
+    <div class="w-tag">10 minute workout</div>
+    <div class="w-headline">STOP SITTING.<br>START MOVING.</div>
+    <div class="w-sub">Five exercises. Ten minutes. Three days a week. The simplest way to take your body back.</div>
+    <button class="cta" onclick="goView('onboard')" style="max-width:300px;">LET'S GO</button>
+    <div class="w-stats">
+      <div class="w-stat"><div class="w-stat-num">5</div><div class="w-stat-lbl">EXERCISES</div></div>
+      <div class="w-stat"><div class="w-stat-num">10</div><div class="w-stat-lbl">MINUTES</div></div>
+      <div class="w-stat"><div class="w-stat-num">3x</div><div class="w-stat-lbl">A WEEK</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="view" id="view-onboard">
+  <div class="fade-up">
+    <div class="section-label">SETUP · 20 SECONDS</div>
+    <div class="onb-headline">TELL US ABOUT YOU</div>
+    <div class="onb-q">
+      <div class="onb-q-label">Age range</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+        <button class="onb-btn" data-group="age" data-val="under40">Under 40</button>
+        <button class="onb-btn" data-group="age" data-val="40to60">40 to 60</button>
+        <button class="onb-btn" data-group="age" data-val="over60">Over 60</button>
+      </div>
+    </div>
+    <div class="onb-q">
+      <div class="onb-q-label">Any pain or injury?</div>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;">
+        <button class="onb-btn" data-group="pain" data-val="none">None</button>
+        <button class="onb-btn" data-group="pain" data-val="knee">Knee</button>
+        <button class="onb-btn" data-group="pain" data-val="back">Back</button>
+        <button class="onb-btn" data-group="pain" data-val="other">Other</button>
+      </div>
+    </div>
+    <div class="onb-q" style="margin-bottom:36px;">
+      <div class="onb-q-label">Your goal</div>
+      <div style="display:grid;grid-template-columns:1fr;gap:8px;">
+        <button class="onb-btn" data-group="goal" data-val="energy">Just feel better</button>
+        <button class="onb-btn" data-group="goal" data-val="run">Want to start running</button>
+        <button class="onb-btn" data-group="goal" data-val="both">Both</button>
+      </div>
+    </div>
+    <button id="onb-continue" class="cta" disabled>CONTINUE</button>
+  </div>
+</div>
+
+<div class="view" id="view-home">
+  <div class="fade-up">
+    <div class="today-hero">
+      <div class="hero-label">TODAY'S SESSION</div>
+      <div class="hero-time">10 MINUTES</div>
+      <div class="hero-sub">5 exercises · no equipment</div>
+      <div class="hero-stats-row">
+        <div class="streak-block">
+          <div class="streak-num" id="home-streak">0</div>
+          <div class="streak-meta">
+            <div class="streak-label">STREAK</div>
+            <div class="streak-sub">sessions</div>
+          </div>
+        </div>
+        <div class="divider-v"></div>
+        <div class="week-block">
+          <div class="week-label">THIS WEEK</div>
+          <div class="week-text" id="week-text">0 of 3 done</div>
+          <div class="week-bar-wrap"><div class="week-bar-fill" id="week-bar"></div></div>
+        </div>
+      </div>
+      <button class="cta" onclick="startSession()">START SESSION</button>
+    </div>
+    <div class="ex-list-card">
+      <div class="section-label" style="margin-bottom:6px;">TODAY'S 5</div>
+      <div id="ex-list"></div>
+    </div>
+    <div class="coach-card">
+      <div class="coach-head">
+        <div class="coach-av">🧠</div>
+        <div class="coach-name">DR'S NOTE</div>
+      </div>
+      <div class="coach-msg">Just <strong>10 minutes</strong> three times a week is enough to rebuild what sitting destroys. Show up. That's the whole game.</div>
+    </div>
+  </div>
+</div>
+
+<div class="view" id="view-session">
+  <div class="session-top">
+    <div>
+      <div class="section-label">TIME LEFT</div>
+      <div class="timer-display" id="timer">10:00</div>
+    </div>
+    <button class="end-btn" onclick="endSession(false)">END</button>
+  </div>
+  <div class="session-body">
+    <div class="section-label ex-num" id="ex-num">EXERCISE 1 OF 5</div>
+    <div class="ex-name-big" id="ex-name">CALF RAISES</div>
+    <div class="ex-reps-big" id="ex-reps">12 REPS</div>
+    <div class="ex-cue" id="ex-cue">Stand tall. Rise onto your toes slowly. Lower with control.</div>
+    <div class="ex-progress" id="ex-progress">
+      <div class="ex-dot active"></div>
+      <div class="ex-dot"></div>
+      <div class="ex-dot"></div>
+      <div class="ex-dot"></div>
+      <div class="ex-dot"></div>
+    </div>
+    <button id="next-btn" class="cta" onclick="nextExercise()" style="max-width:300px;">DONE — NEXT</button>
+  </div>
+</div>
+
+<div class="view" id="view-done">
+  <div class="done-view fade-up">
+    <div class="done-icon">🔥</div>
+    <div class="done-headline">CRUSHED IT</div>
+    <div class="done-sub">Recovery starts now. Well done.</div>
+    <div id="badge-unlock-wrap"></div>
+    <div class="neuro-card">
+      <div class="coach-head">
+        <div class="coach-av">🧠</div>
+        <div>
+          <div class="coach-name">FROM THE NEUROLOGIST</div>
+          <div style="font-size:11px;color:var(--muted2);">just now</div>
+        </div>
+      </div>
+      <div id="neuro-msg" class="coach-msg">Standing knee lifts activate the <strong>cerebellum</strong> — the part of your brain that controls balance and coordination.</div>
+    </div>
+    <button class="cta" onclick="goHome()" style="max-width:300px;">BACK HOME</button>
+  </div>
+</div>
+
+<div class="view" id="view-badges">
+  <div class="fade-up">
+    <div class="section-label" style="margin-bottom:10px;">ACHIEVEMENTS</div>
+    <div class="onb-headline" style="margin-bottom:20px;">YOUR BADGES</div>
+    <div class="badges-hero">
+      <div class="badges-hero-icon">🏆</div>
+      <div>
+        <div class="badges-hero-count"><span id="badges-earned-count">0</span> / <span id="badges-total-count">8</span></div>
+        <div class="badges-hero-sub">badges unlocked</div>
+      </div>
+    </div>
+    <div class="badges-grid" id="badges-grid"></div>
+  </div>
+</div>
+
+<div class="view" id="view-stats">
+  <div class="fade-up">
+    <div class="section-label" style="margin-bottom:10px;">YOUR PROGRESS</div>
+    <div class="onb-headline" style="margin-bottom:20px;">STATS</div>
+
+    <div class="stats-ring-card">
+      <div class="stats-ring-title">8-WEEK PROGRAM</div>
+      <div class="ring-wrap">
+        <svg class="ring-svg" viewBox="0 0 160 160">
+          <circle class="ring-track" cx="80" cy="80" r="65"/>
+          <circle class="ring-progress" id="ring-prog" cx="80" cy="80" r="65"/>
+        </svg>
+        <div class="ring-center">
+          <div class="ring-pct" id="ring-pct">0%</div>
+          <div class="ring-lbl">Complete</div>
+        </div>
+      </div>
+      <div style="font-size:13px;color:var(--muted2);">Hit 24 sessions to be ready to run</div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-val c-accent" id="stat-total">0</div>
+        <div class="stat-key">TOTAL SESSIONS</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val c-gold" id="stat-streak">0</div>
+        <div class="stat-key">CURRENT STREAK</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val c-green" id="stat-best">0</div>
+        <div class="stat-key">LONGEST STREAK</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val c-white" id="stat-mins">0</div>
+        <div class="stat-key">TOTAL MINUTES</div>
+      </div>
+    </div>
+
+    <div class="reset-card">
+      <div class="section-label" style="margin-bottom:10px;">DATA</div>
+      <p style="font-size:13px;color:var(--muted2);line-height:1.6;margin-bottom:14px;">Your data is saved on this device only. Clearing your browser data will reset everything.</p>
+      <button class="reset-btn" onclick="resetAll()">Reset all data</button>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="bnav" id="bnav" style="display:none;">
+  <div class="bnav-inner">
+    <button class="ni active" data-tab="home" onclick="navTo('home')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>Today</span>
+    </button>
+    <button class="ni" data-tab="badges" onclick="navTo('badges')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.5 13.5L17 22l-5-3-5 3 1.5-8.5"/></svg>
+      <span>Badges</span>
+    </button>
+    <button class="ni" data-tab="stats" onclick="navTo('stats')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
+      <span>Stats</span>
+    </button>
+  </div>
+</div>
+
+<script>
+const exercises = [
+  {name:'CALF RAISES', reps:'12 REPS', cue:'Stand tall. Rise onto your toes slowly. Lower with control.'},
+  {name:'SIT-TO-STAND', reps:'10 REPS', cue:'Use any chair. Stand up without using your hands. Sit back down slowly.'},
+  {name:'GLUTE BRIDGES', reps:'12 REPS', cue:'Lie on your back, knees bent. Lift your hips. Squeeze at the top.'},
+  {name:'WALL PUSH-UPS', reps:'10 REPS', cue:'Hands on the wall. Lean in, push back. Keep your body straight.'},
+  {name:'KNEE LIFTS', reps:'20 MARCHES', cue:'March in place. Lift each knee high. Swing your arms.'}
+];
+
+const exItems = [
+  {n:'Calf raises', r:'12 reps'},
+  {n:'Sit-to-stand', r:'10 reps'},
+  {n:'Glute bridges', r:'12 reps'},
+  {n:'Wall push-ups', r:'10 reps'},
+  {n:'Knee lifts', r:'20 marches'}
+];
+
+const neuroNotes = [
+  'Standing knee lifts activate the <strong>cerebellum</strong> — the part of your brain that controls balance and coordination. Even 60 seconds today made it stronger.',
+  'Glute bridges fire up your largest muscle group, sending signals that improve <strong>focus</strong> for hours after.',
+  'Calf raises pump blood back to your brain through what we call the <strong>"second heart."</strong> Today you boosted cerebral circulation.',
+  'Wall push-ups improve <strong>proprioception</strong> — your brain\'s map of your body in space. The foundation of fall prevention.',
+  'Sit-to-stand is the single best predictor of <strong>longevity</strong> after age 50. You just trained the most important pattern there is.'
+];
+
+const BADGES = [
+  {id:'first',     emoji:'🌱', name:'First Step',    desc:'Complete first session',     check:s => s.totalSessions >= 1},
+  {id:'week1',     emoji:'🔥', name:'Week One',      desc:'3 sessions in week 1',       check:s => s.weeksCompleted >= 1},
+  {id:'streak5',   emoji:'⚡', name:'Streak Five',   desc:'5 sessions in a row',        check:s => s.bestStreak >= 5},
+  {id:'streak10',  emoji:'💪', name:'Streak Ten',    desc:'10 sessions in a row',       check:s => s.bestStreak >= 10},
+  {id:'perfect4',  emoji:'🎯', name:'Perfect Month', desc:'4 perfect weeks running',    check:s => s.weeksCompleted >= 4},
+  {id:'month1',    emoji:'🚀', name:'Month One',     desc:'12 sessions complete',       check:s => s.totalSessions >= 12},
+  {id:'ready',     emoji:'🏃', name:'Ready to Run',  desc:'24 sessions complete',       check:s => s.totalSessions >= 24},
+  {id:'centurion', emoji:'👑', name:'Centurion',     desc:'100 sessions',               check:s => s.totalSessions >= 100}
+];
+
+const STORAGE_KEY = 'ten_app_v1';
+const DEFAULT_STATE = {
+  onboarded:false,
+  onboarding:{age:null, pain:null, goal:null},
+  totalSessions:0,
+  totalMinutes:0,
+  currentStreak:0,
+  bestStreak:0,
+  weeksCompleted:0,
+  weekStart:null,
+  weekDone:0,
+  earnedBadges:[]
+};
+
+let state = loadState();
+let currentEx = 0;
+let timerInterval = null;
+let secondsLeft = 600;
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    const parsed = JSON.parse(raw);
+    return Object.assign({}, JSON.parse(JSON.stringify(DEFAULT_STATE)), parsed);
+  }catch(e){
+    return JSON.parse(JSON.stringify(DEFAULT_STATE));
+  }
+}
+
+function saveState(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+  catch(e){ console.warn('save failed', e); }
+}
+
+function getMonday(d){
+  d = new Date(d);
+  const day = d.getDay();
+  const diff = d.getDate() - day + (day === 0 ? -6 : 1);
+  const m = new Date(d.setDate(diff));
+  m.setHours(0,0,0,0);
+  return m.toISOString().split('T')[0];
+}
+
+function checkWeekReset(){
+  const todayMonday = getMonday(new Date());
+  if(state.weekStart !== todayMonday){
+    if(state.weekStart && state.weekDone >= 3){
+      state.weeksCompleted++;
+    }
+    if(state.weekStart && state.weekDone === 0){
+      state.currentStreak = 0;
+    }
+    state.weekStart = todayMonday;
+    state.weekDone = 0;
+    saveState();
+  }
+}
+
+function goView(name){
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('view-' + name).classList.add('active');
+  const headerVisible = ['home','session','done','badges','stats'];
+  document.getElementById('hdr').style.display = headerVisible.includes(name) ? 'block' : 'none';
+  const navVisible = ['home','badges','stats'];
+  document.getElementById('bnav').style.display = navVisible.includes(name) ? 'block' : 'none';
+  document.querySelectorAll('.ni').forEach(b => b.classList.remove('active'));
+  if(navVisible.includes(name)){
+    const btn = document.querySelector('.ni[data-tab="' + name + '"]');
+    if(btn) btn.classList.add('active');
+  }
+  window.scrollTo(0, 0);
+}
+
+function navTo(tab){
+  if(tab === 'home') goView('home');
+  else if(tab === 'badges'){ renderBadges(); goView('badges'); }
+  else if(tab === 'stats'){ renderStats(); goView('stats'); }
+}
+
+document.querySelectorAll('.onb-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const group = btn.dataset.group;
+    document.querySelectorAll('.onb-btn[data-group="' + group + '"]').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    state.onboarding[group] = btn.dataset.val;
+    const allFilled = state.onboarding.age && state.onboarding.pain && state.onboarding.goal;
+    document.getElementById('onb-continue').disabled = !allFilled;
+  });
+});
+
+document.getElementById('onb-continue').addEventListener('click', function(){
+  if(this.disabled) return;
+  state.onboarded = true;
+  state.weekStart = getMonday(new Date());
+  saveState();
+  refreshHome();
+  goView('home');
+});
+
+function renderExList(){
+  const list = document.getElementById('ex-list');
+  list.innerHTML = exItems.map((e,i) => `
+    <div class="ex-list-row">
+      <div class="ex-list-left">
+        <div class="ex-num-circle">${i+1}</div>
+        <div class="ex-list-name">${e.n}</div>
+      </div>
+      <div class="ex-list-reps">${e.r}</div>
+    </div>
+  `).join('');
+}
+
+function refreshHome(){
+  checkWeekReset();
+  document.getElementById('home-streak').textContent = state.currentStreak;
+  document.getElementById('hdr-streak').textContent = state.currentStreak;
+  document.getElementById('week-text').textContent = state.weekDone + ' of 3 done';
+  document.getElementById('week-bar').style.width = Math.min(100, state.weekDone / 3 * 100) + '%';
+}
+
+function startSession(){
+  goView('session');
+  currentEx = 0;
+  secondsLeft = 600;
+  updateExercise();
+  if(timerInterval) clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    secondsLeft--;
+    const m = Math.floor(secondsLeft / 60);
+    const s = secondsLeft % 60;
+    document.getElementById('timer').textContent = m + ':' + (s < 10 ? '0' : '') + s;
+    if(secondsLeft <= 0) endSession(true);
+  }, 1000);
+}
+
+function updateExercise(){
+  const e = exercises[currentEx];
+  document.getElementById('ex-num').textContent = 'EXERCISE ' + (currentEx + 1) + ' OF 5';
+  document.getElementById('ex-name').textContent = e.name;
+  document.getElementById('ex-reps').textContent = e.reps;
+  document.getElementById('ex-cue').textContent = e.cue;
+  document.querySelectorAll('.ex-dot').forEach((dot, i) => {
+    dot.classList.remove('active', 'done');
+    if(i < currentEx) dot.classList.add('done');
+    else if(i === currentEx) dot.classList.add('active');
+  });
+  document.getElementById('next-btn').textContent =
+    currentEx === exercises.length - 1 ? 'FINISH SESSION' : 'DONE — NEXT';
+}
+
+function nextExercise(){
+  if(currentEx < exercises.length - 1){
+    currentEx++;
+    updateExercise();
+  } else {
+    endSession(true);
+  }
+}
+
+function endSession(completed){
+  if(timerInterval) clearInterval(timerInterval);
+  if(!completed){ goView('home'); return; }
+
+  state.totalSessions++;
+  state.totalMinutes += 10;
+  state.currentStreak++;
+  if(state.currentStreak > state.bestStreak) state.bestStreak = state.currentStreak;
+  if(state.weekDone < 3) state.weekDone++;
+
+  const newlyEarned = [];
+  const evalState = state.weekDone === 3
+    ? Object.assign({}, state, {weeksCompleted: state.weeksCompleted + 1})
+    : state;
+  BADGES.forEach(b => {
+    if(!state.earnedBadges.includes(b.id) && b.check(evalState)){
+      state.earnedBadges.push(b.id);
+      newlyEarned.push(b);
+    }
+  });
+  saveState();
+
+  document.getElementById('neuro-msg').innerHTML = neuroNotes[Math.floor(Math.random() * neuroNotes.length)];
+  const wrap = document.getElementById('badge-unlock-wrap');
+  if(newlyEarned.length > 0){
+    const b = newlyEarned[0];
+    wrap.innerHTML = '<div class="badge-unlock badge-pop"><div class="badge-unlock-emoji">' + b.emoji + '</div><div class="badge-unlock-text"><div class="badge-unlock-label">BADGE UNLOCKED</div><div class="badge-unlock-name">' + b.name + '</div></div></div>';
+  } else {
+    wrap.innerHTML = '';
+  }
+  goView('done');
+}
+
+function goHome(){
+  refreshHome();
+  goView('home');
+}
+
+function renderBadges(){
+  document.getElementById('badges-earned-count').textContent = state.earnedBadges.length;
+  document.getElementById('badges-total-count').textContent = BADGES.length;
+  const grid = document.getElementById('badges-grid');
+  grid.innerHTML = BADGES.map(b => {
+    const earned = state.earnedBadges.includes(b.id);
+    return '<div class="badge-card ' + (earned ? 'earned' : 'locked') + '"><div class="badge-emoji-big">' + b.emoji + '</div><div class="badge-name">' + b.name + '</div><div class="badge-desc">' + b.desc + '</div></div>';
+  }).join('');
+}
+
+function renderStats(){
+  const goalSessions = 24;
+  const pct = Math.min(100, Math.round((state.totalSessions / goalSessions) * 100));
+  document.getElementById('ring-pct').textContent = pct + '%';
+  const circumference = 2 * Math.PI * 65;
+  const offset = circumference - (circumference * pct / 100);
+  document.getElementById('ring-prog').style.strokeDashoffset = offset;
+
+  document.getElementById('stat-total').textContent = state.totalSessions;
+  document.getElementById('stat-streak').textContent = state.currentStreak;
+  document.getElementById('stat-best').textContent = state.bestStreak;
+  document.getElementById('stat-mins').textContent = state.totalMinutes;
+}
+
+function resetAll(){
+  if(!confirm('Reset all data? This will erase your streak, badges, and progress. This cannot be undone.')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+  showToast('Data reset');
+  setTimeout(() => { location.reload(); }, 600);
+}
+
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+function init(){
+  renderExList();
+  if(state.onboarded){
+    Object.keys(state.onboarding).forEach(g => {
+      const v = state.onboarding[g];
+      if(v){
+        const btn = document.querySelector('.onb-btn[data-group="' + g + '"][data-val="' + v + '"]');
+        if(btn) btn.classList.add('selected');
+      }
+    });
+    refreshHome();
+    goView('home');
+  } else {
+    goView('welcome');
+  }
+}
+
+init();
+</script>
+
+</body>
+</html>
